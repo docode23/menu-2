@@ -3,17 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rustic Farmhouse - Farm-to-Table Cuisine</title>
+  <title>Fiesta Mexicana - Authentic Mexican Cuisine</title>
   <style>
     :root {
-      --primary: #5c6d5c;
-      --secondary: #f4f1de;
-      --accent: #bc6c25;
-      --text-dark: #333333;
-      --text-light: #f4f1de;
-      --wood: #a47449;
-      --font-main: 'Cormorant Garamond', serif;
-      --font-body: 'Raleway', sans-serif;
+      --primary: #e63946;
+      --secondary: #f1faee;
+      --accent: #ffbe0b;
+      --text-dark: #1d3557;
+      --text-light: #f1faee;
     }
     
     * {
@@ -23,13 +20,10 @@
     }
     
     body {
-      font-family: var(--font-body);
+      font-family: 'Arial', sans-serif;
       background-color: var(--secondary);
       color: var(--text-dark);
       line-height: 1.6;
-      background-image: url('https://images.pexels.com/photos/326333/pexels-photo-326333.jpeg');
-      background-size: 400px;
-      background-attachment: fixed;
     }
     
     .container {
@@ -39,681 +33,557 @@
     }
     
     header {
-      position: relative;
-      overflow: hidden;
+      background-color: var(--primary);
+      color: var(--text-light);
       text-align: center;
-    }
-    
-    .header-bg {
-      position: relative;
-      height: 500px;
-      background-image: url('https://images.pexels.com/photos/5966431/pexels-photo-5966431.jpeg');
+      padding: 40px 0;
+      background-image: url('https://images.pexels.com/photos/2092507/pexels-photo-2092507.jpeg');
       background-size: cover;
       background-position: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative;
     }
     
-    .header-bg::before {
+    header::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(0, 0, 0, 0.4);
+      background-color: rgba(0, 0, 0, 0.5);
     }
     
     .header-content {
       position: relative;
       z-index: 2;
-      max-width: 800px;
-      padding: 40px;
-      background-color: rgba(255, 255, 255, 0.85);
-      border: 5px solid var(--wood);
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      padding: 20px;
     }
     
-    .restaurant-name {
-      font-family: var(--font-main);
-      font-size: 3.5rem;
+    h1 {
+      font-size: 3rem;
       margin-bottom: 10px;
-      color: var(--primary);
-      letter-spacing: 2px;
+      color: var(--text-light);
     }
     
     .tagline {
-      font-family: var(--font-body);
-      font-style: italic;
-      font-size: 1.2rem;
-      margin-bottom: 0;
-      color: var(--accent);
-    }
-    
-    .menu-wrapper {
-      background-color: rgba(255, 255, 255, 0.95);
-      margin: 40px auto;
-      padding: 40px;
-      border: 20px solid var(--wood);
-      position: relative;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
-    }
-    
-    .menu-wrapper::before {
-      content: '';
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      border: 2px solid var(--accent);
-      pointer-events: none;
-    }
-    
-    .menu-header {
-      text-align: center;
-      margin-bottom: 40px;
-      position: relative;
-    }
-    
-    .menu-title {
-      font-family: var(--font-main);
-      font-size: 2.8rem;
-      color: var(--primary);
-      margin-bottom: 10px;
-      letter-spacing: 3px;
-    }
-    
-    .menu-subtitle {
-      font-family: var(--font-body);
       font-size: 1.2rem;
       color: var(--accent);
-      font-style: italic;
     }
     
-    .menu-divider {
+    .menu-nav {
+      background-color: var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .menu-nav ul {
       display: flex;
-      align-items: center;
-      margin: 30px 0;
+      justify-content: center;
+      list-style: none;
+      flex-wrap: wrap;
     }
     
-    .menu-divider::before,
-    .menu-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background-color: var(--accent);
+    .menu-nav li {
+      margin: 0;
     }
     
-    .menu-divider-icon {
-      margin: 0 15px;
-      color: var(--accent);
-      font-size: 1.5rem;
+    .menu-nav a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: bold;
+      padding: 15px 20px;
+      display: block;
+      border-bottom: 3px solid transparent;
+    }
+    
+    .menu-nav a:hover,
+    .menu-nav a.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-bottom: 3px solid var(--accent);
+    }
+    
+    main {
+      background-color: white;
+      margin: 20px auto;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
     
     .menu-section {
-      margin-bottom: 60px;
+      padding: 30px;
+      border-bottom: 1px solid #eee;
     }
     
     .section-title {
-      font-family: var(--font-main);
-      font-size: 2.2rem;
-      color: var(--primary);
+      font-size: 2rem;
       text-align: center;
       margin-bottom: 30px;
-      position: relative;
-    }
-    
-    .section-title::after {
-      content: '';
-      display: block;
-      width: 80px;
-      height: 3px;
-      background-color: var(--accent);
-      margin: 10px auto;
+      color: var(--primary);
     }
     
     .menu-items {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
-      gap: 30px;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 20px;
     }
     
     .menu-item {
       display: flex;
-      margin-bottom: 20px;
+      background-color: white;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
     
     .item-image {
       width: 100px;
       height: 100px;
-      border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--wood);
-      margin-right: 20px;
     }
     
     .item-content {
+      padding: 15px;
       flex: 1;
     }
     
     .item-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px dotted var(--accent);
       margin-bottom: 8px;
-      padding-bottom: 5px;
     }
     
     .item-title {
-      font-family: var(--font-main);
-      font-size: 1.4rem;
-      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: bold;
     }
     
     .item-price {
-      font-family: var(--font-main);
       font-weight: bold;
-      color: var(--accent);
-      font-size: 1.2rem;
+      color: var(--primary);
     }
     
     .item-description {
-      font-size: 0.95rem;
-      color: var(--text-dark);
-      margin-bottom: 8px;
-      font-style: italic;
+      font-size: 0.9rem;
+      color: #666;
     }
     
-    .item-source {
-      font-size: 0.85rem;
-      color: var(--primary);
-    }
-    
-    .item-tags {
-      display: flex;
-      gap: 8px;
-      margin-top: 5px;
-    }
-    
-    .tag {
-      background-color: rgba(92, 109, 92, 0.1);
-      color: var(--primary);
-      padding: 2px 8px;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      border: 1px solid var(--primary);
-    }
-    
-    .tag.vegetarian {
-      background-color: rgba(72, 187, 120, 0.1);
-      color: #2f855a;
-      border-color: #2f855a;
-    }
-    
-    .tag.gluten-free {
-      background-color: rgba(246, 173, 85, 0.1);
-      color: #c05621;
-      border-color: #c05621;
-    }
-    
-    .tag.organic {
-      background-color: rgba(92, 109, 92, 0.1);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-    
-    .seasonal-feature {
-      background-color: rgba(188, 108, 37, 0.1);
-      border: 2px solid var(--accent);
-      padding: 30px;
-      margin: 40px 0;
+    .special-banner {
+      background-color: var(--accent);
+      padding: 15px;
       text-align: center;
-      position: relative;
-    }
-    
-    .seasonal-feature::before {
-      content: 'Seasonal';
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: var(--secondary);
-      padding: 0 20px;
-      font-family: var(--font-main);
-      font-size: 1.2rem;
-      color: var(--accent);
-    }
-    
-    .seasonal-feature h3 {
-      font-family: var(--font-main);
-      font-size: 1.8rem;
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-    
-    .seasonal-feature p {
-      font-style: italic;
-      margin-bottom: 0;
-    }
-    
-    .chef-note {
-      background-color: rgba(92, 109, 92, 0.1);
-      border-left: 4px solid var(--primary);
-      padding: 20px;
-      margin: 40px 0;
-      font-style: italic;
-    }
-    
-    .chef-note h4 {
-      font-family: var(--font-main);
-      font-size: 1.3rem;
-      color: var(--primary);
-      margin-bottom: 10px;
+      margin: 20px 0;
     }
     
     footer {
       background-color: var(--primary);
       color: var(--text-light);
-      padding: 60px 0;
-      margin-top: 60px;
-      position: relative;
-    }
-    
-    footer::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 20px;
-      background-color: var(--wood);
-    }
-    
-    .footer-content {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
-    
-    .footer-section {
-      flex: 1;
-      min-width: 250px;
-      margin-bottom: 30px;
-    }
-    
-    .footer-section h3 {
-      font-family: var(--font-main);
-      font-size: 1.5rem;
-      margin-bottom: 20px;
-      color: var(--text-light);
-      position: relative;
-      padding-bottom: 10px;
-    }
-    
-    .footer-section h3::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 50px;
-      height: 2px;
-      background-color: var(--accent);
-    }
-    
-    .footer-section p {
-      margin-bottom: 10px;
-    }
-    
-    .social-links {
-      display: flex;
-      gap: 15px;
-      margin-top: 15px;
-    }
-    
-    .social-links a {
-      color: var(--text-light);
-      font-size: 1.5rem;
-      transition: color 0.3s ease;
-    }
-    
-    .social-links a:hover {
-      color: var(--accent);
-    }
-    
-    .copyright {
       text-align: center;
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      width: 100%;
-    }
-    
-    @media (max-width: 768px) {
-      .menu-items {
-        grid-template-columns: 1fr;
-      }
-      
-      .header-content {
-        padding: 20px;
-      }
-      
-      .restaurant-name {
-        font-size: 2.5rem;
-      }
-      
-      .menu-wrapper {
-        padding: 20px;
-        border-width: 10px;
-      }
-      
-      .menu-title {
-        font-size: 2.2rem;
-      }
-      
-      .footer-content {
-        flex-direction: column;
-      }
+      padding: 20px 0;
+      margin-top: 20px;
     }
   </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
   <header>
-    <div class="header-bg">
-      <div class="header-content">
-        <h1 class="restaurant-name">Rustic Farmhouse</h1>
-        <p class="tagline">Farm-to-Table Cuisine • Est. 2018</p>
+    <div class="hero">
+      <div class="hero-content">
+        <h1 class="restaurant-name">Fiesta Mexicana</h1>
+        <p class="tagline">Authentic Mexican Flavors in Every Bite</p>
       </div>
     </div>
   </header>
   
-  <main class="container">
-    <div class="menu-wrapper">
-      <div class="menu-header">
-        <h2 class="menu-title">SEASONAL MENU</h2>
-        <p class="menu-subtitle">Locally sourced ingredients from our partner farms</p>
-      </div>
-      
-      <div class="menu-divider">
-        <span class="menu-divider-icon"><i class="fas fa-wheat-awn"></i></span>
-      </div>
-      
-      <section class="menu-section">
-        <h2 class="section-title">Starters</h2>
-        <div class="menu-items">
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg" alt="Soup" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Butternut Squash Soup</h3>
-                <span class="item-price">$9</span>
-              </div>
-              <p class="item-description">Velvety soup made with roasted butternut squash, garnished with toasted pumpkin seeds and sage oil</p>
-              <p class="item-source">Squash from Green Valley Farm</p>
-              <div class="item-tags">
-                <span class="tag vegetarian">Vegetarian</span>
-                <span class="tag gluten-free">Gluten-Free</span>
-                <span class="tag organic">Organic</span>
-              </div>
-            </div>
-          </div>
-          
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/1211887/pexels-photo-1211887.jpeg" alt="Salad" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Harvest Salad</h3>
-                <span class="item-price">$12</span>
-              </div>
-              <p class="item-description">Mixed greens with roasted beets, goat cheese, candied walnuts, and apple cider vinaigrette</p>
-              <p class="item-source">Greens from Sunshine Acres</p>
-              <div class="item-tags">
-                <span class="tag vegetarian">Vegetarian</span>
-                <span class="tag gluten-free">Gluten-Free</span>
-              </div>
-            </div>
-          </div>
-          
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/6941001/pexels-photo-6941001.jpeg" alt="Cheese Board" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Artisanal Cheese Board</h3>
-                <span class="item-price">$16</span>
-              </div>
-              <p class="item-description">Selection of local cheeses served with house-made preserves, honey, and rustic bread</p>
-              <p class="item-source">Cheeses from Hillside Creamery</p>
-              <div class="item-tags">
-                <span class="tag vegetarian">Vegetarian</span>
-              </div>
-            </div>
-          </div>
-          
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/6941057/pexels-photo-6941057.jpeg" alt="Mushroom Toast" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Wild Mushroom Toast</h3>
-                <span class="item-price">$14</span>
-              </div>
-              <p class="item-description">Sautéed foraged mushrooms on sourdough toast with herb ricotta and truffle oil</p>
-              <p class="item-source">Mushrooms from Forest Floor Foragers</p>
-              <div class="item-tags">
-                <span class="tag vegetarian">Vegetarian</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <div class="menu-divider">
-        <span class="menu-divider-icon"><i class="fas fa-carrot"></i></span>
-      </div>
-      
-      <section class="menu-section">
-        <h2 class="section-title">Main Courses</h2>
-        <div class="menu-items">
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/361184/asparagus-steak-veal-steak-veal-361184.jpeg" alt="Steak" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Grass-Fed Ribeye</h3>
-                <span class="item-price">$32</span>
-              </div>
-              <p class="item-description">10oz ribeye with herb butter, roasted garlic mashed potatoes, and seasonal vegetables</p>
-              <p class="item-source">Beef from Rolling Hills Ranch</p>
-              <div class="item-tags">
-                <span class="tag gluten-free">Gluten-Free</span>
-              </div>
-            </div>
-          </div>
-          
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/725991/pexels-photo-725991.jpeg" alt="Salmon" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Cedar Plank Salmon</h3>
-                <span class="item-price">$28</span>
-              </div>
-              <p class="item-description">Wild-caught salmon roasted on cedar with lemon-dill sauce, wild rice pilaf, and asparagus</p>
-              <p class="item-source">Salmon from Clear Creek Fishery</p>
-              <div class="item-tags">
-                <span class="tag gluten-free">Gluten-Free</span>
-              </div>
-            </div>
-          </div>
-          
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/5966431/pexels-photo-5966431.jpeg" alt="Chicken" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Herb Roasted Chicken</h3>
-                <span class="item-price">$24</span>
-              </div>
-              <p class="item-description">Free-range chicken with rosemary and thyme, served with root vegetables and natural jus</p>
-              <p class="item-source">Chicken from Meadow Brook Farm</p>
-              <div class="item-tags">
-                <span class="tag gluten-free">Gluten-Free</span>
-              </div>
-            </div>
-          </div>
-          
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/1435896/pexels-photo-1435896.jpeg" alt="Risotto" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Wild Mushroom Risotto</h3>
-                <span class="item-price">$22</span>
-              </div>
-              <p class="item-description">Creamy arborio rice with assorted wild mushrooms, parmesan, and white truffle oil</p>
-              <p class="item-source">Mushrooms from Forest Floor Foragers</p>
-              <div class="item-tags">
-                <span class="tag vegetarian">Vegetarian</span>
-                <span class="tag gluten-free">Gluten-Free</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <div class="seasonal-feature">
-        <h3>Autumn Harvest Plate</h3>
-        <p>A celebration of fall flavors featuring cider-brined pork loin, roasted root vegetables, apple chutney, and sage brown butter. Available for a limited time.</p>
-        <p><strong>$26</strong></p>
-      </div>
-      
-      <div class="menu-divider">
-        <span class="menu-divider-icon"><i class="fas fa-apple-whole"></i></span>
-      </div>
-      
-      <section class="menu-section">
-        <h2 class="section-title">Desserts</h2>
-        <div class="menu-items">
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg" alt="Apple Pie" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Rustic Apple Pie</h3>
-                <span class="item-price">$9</span>
-              </div>
-              <p class="item-description">Flaky crust filled with local apples, cinnamon, and brown sugar, served with vanilla bean ice cream</p>
-              <p class="item-source">Apples from Orchard Hill</p>
-              <div class="item-tags">
-                <span class="tag vegetarian">Vegetarian</span>
-              </div>
-            </div>
-          </div>
-          
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/2144112/pexels-photo-2144112.jpeg" alt="Panna Cotta" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Honey Lavender Panna Cotta</h3>
-                <span class="item-price">$8</span>
-              </div>
-              <p class="item-description">Silky cream dessert infused with local honey and lavender, topped with seasonal berries</p>
-              <p class="item-source">Honey from Busy Bee Apiary</p>
-              <div class="item-tags">
-                <span class="tag vegetarian">Vegetarian</span>
-                <span class="tag gluten-free">Gluten-Free</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <div class="menu-divider">
-        <span class="menu-divider-icon"><i class="fas fa-wine-glass-alt"></i></span>
-      </div>
-      
-      <section class="menu-section">
-        <h2 class="section-title">Drinks</h2>
-        <div class="menu-items">
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg" alt="Wine" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Local Wine Selection</h3>
-                <span class="item-price">$10-14/glass</span>
-              </div>
-              <p class="item-description">Rotating selection of wines from regional vineyards. Ask your server for today's offerings.</p>
-            </div>
-          </div>
-          
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/1269043/pexels-photo-1269043.jpeg" alt="Craft Beer" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Craft Beer Flight</h3>
-                <span class="item-price">$12</span>
-              </div>
-              <p class="item-description">Four 4oz pours of local craft beers. Selection changes weekly.</p>
-              <p class="item-source">Beers from Valley Brewing Co.</p>
-            </div>
-          </div>
-          
-          <div class="menu-item">
-            <img src="https://images.pexels.com/photos/1194030/pexels-photo-1194030.jpeg" alt="Cider" class="item-image">
-            <div class="item-content">
-              <div class="item-header">
-                <h3 class="item-title">Spiced Apple Cider</h3>
-                <span class="item-price">$5</span>
-              </div>
-              <p class="item-description">Warm apple cider with cinnamon, cloves, and star anise. Available with or without bourbon.</p>
-              <p class="item-source">Cider from Orchard Hill</p>
-              <div class="item-tags">
-                <span class="tag vegetarian">Vegetarian</span>
-                <span class="tag gluten-free">Gluten-Free</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <div class="chef-note">
-        <h4>A Note from Chef Sarah</h4>
-        <p>Our menu changes with the seasons to showcase the best local ingredients at their peak. We work directly with farmers and producers within a 50-mile radius to bring you the freshest, most flavorful dishes possible. Thank you for supporting local agriculture and sustainable food practices.</p>
-      </div>
+  <nav class="menu-nav">
+    <div class="container">
+      <ul>
+        <li><a href="#appetizers" class="active">Appetizers</a></li>
+        <li><a href="#soups">Soups & Salads</a></li>
+        <li><a href="#mains">Main Courses</a></li>
+        <li><a href="#desserts">Desserts</a></li>
+        <li><a href="#drinks">Drinks</a></li>
+      </ul>
     </div>
+  </nav>
+  
+  <main class="container">
+    <section id="appetizers" class="menu-section">
+      <h2 class="section-title appetizers">Appetizers</h2>
+      <div class="menu-items">
+        <div class="menu-item">
+          <img src="https://images.pexels.com/photos/5737252/pexels-photo-5737252.jpeg" alt="Guacamole" class="item-image">
+          <div class="item-content">
+            <div class="item-header">
+              <h3 class="item-title">Guacamole Fresco</h3>
+              <span class="item-price">$8.95</span>
+            </div>
+            <p class="item-description">Fresh avocados mashed with tomatoes, onions, cilantro, and lime juice. Served with warm tortilla chips.</p>
+            <div class="item-tags">
+              <span class="tag vegetarian">Vegetarian</span>
+              <span class="tag gluten-free">Gluten-Free</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="menu-item">
+          <img src="https://images.pexels.com/photos/2092897/pexels-photo-2092897.jpeg" alt="Nachos" class="item-image">
+          <div class="item-content">
+            <div class="item-header">
+              <h3 class="item-title">Nachos Supremos</h3>
+              <span class="item-price">$10.50</span>
+            </div>
+            <p class="item-description">Crispy tortilla chips topped with melted cheese, beans, pico de gallo, guacamole, and sour cream.</p>
+            <div class="item-tags">
+              <span class="tag vegetarian">Vegetarian Option</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="menu-item">
+          <img src="https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg" alt="Quesadilla" class="item-image">
+          <div class="item-content">
+            <div class="item-header">
+              <h3 class="item-title">Quesadillas de Queso</h3>
+              <span class="item-price">$9.95</span>
+            </div>
+            <p class="item-description">Flour tortillas filled with melted cheese and your choice of chicken, beef, or vegetables.</p>
+          </div>
+        </div>
+        
+        <div class="menu-item">
+          <img src="https://images.pexels.com/photos/8448323/pexels-photo-8448323.jpeg" alt="Queso Fundido" class="item-image">
+          <div class="item-content">
+            <div class="item-header">
+              <h3 class="item-title">Queso Fundido con Chorizo</h3>
+              <span class="item-price">$11.95</span>
+            </div>
+            <p class="item-description">Melted cheese with Mexican chorizo, served with warm tortillas.</p>
+            <div class="item-tags">
+              <span class="tag gluten-free">Gluten-Free Option</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="soups" class="menu-section">
+      <h2 class="section-title soups">Soups & Salads</h2>
+      <div class="menu-items">
+        <div class="menu-item">
+          <img src="https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg" alt="Tortilla Soup" class="item-image">
+          <div class="item-content">
+            <div class="item-header">
+              <h3 class="item-title">Sopa de Tortilla</h3>
+              <span class="item-price">$7.95</span>
+            </div>
+            <p class="item-description">Traditional Mexican soup with chicken, crispy tortilla strips, avocado, and cheese in a rich tomato broth.</p>
+            <div class="item-tags">
+              <span class="tag gluten-free">Gluten-Free</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="menu-item">
+          <img src="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg" alt="Pozole" class="item-image">
+          <div class="item-content">
+            <div class="item-header">
+              <h3 class="item-title">Pozole Rojo</h3>
+              <span class="item-price">$9.95</span>
+            </div>
+            <p class="item-description">Hearty hominy soup with pork, garnished with lettuce, radish, onion, and lime.</p>
+            <div class="item-tags">
+              <span class="tag gluten-free">Gluten-Free</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="menu-item">
+          <img src="https://images.pexels.com/photos/1211887/pexels-photo-1211887.jpeg" alt="Ensalada" class="item-image">
+          <div class="item-content">
+            <div class="item-header">
+              <h3 class="item-title">Ensalada de Nopales</h3>
+              <span class="item-price">$8.50</span>
+            </div>
+            <p class="item-description">Fresh cactus salad with tomatoes, onions, cilantro, and queso fresco in a lime dressing.</p>
+            <div class="item-tags">
+              <span class="tag vegetarian">Vegetarian</span>
+              <span class="tag gluten-free">Gluten-Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <div class="special-banner">
+      <h3>¡Taco Tuesday Special!</h3>
+      <p>All tacos are $2 each every Tuesday from 4-7 PM. Dine-in only.</p>
+    </div>
+    
+    <section id="mains" class="menu-section">
+      <h2 class="section-title mains">Main Courses</h2>
+      <div class="menu-category">
+        <h3 class="category-title">Tacos</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <img src="https://images.pexels.com/photos/2092507/pexels-photo-2092507.jpeg" alt="Tacos al Pastor" class="item-image">
+            <div class="item-content">
+              <div class="item-header">
+                <h3 class="item-title">Tacos al Pastor</h3>
+                <span class="item-price">$12.95</span>
+              </div>
+              <p class="item-description">Three marinated pork tacos with pineapple, onion, and cilantro on corn tortillas.</p>
+              <div class="item-tags">
+                <span class="tag gluten-free">Gluten-Free</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="menu-item">
+            <img src="https://images.pexels.com/photos/6605208/pexels-photo-6605208.jpeg" alt="Tacos de Pescado" class="item-image">
+            <div class="item-content">
+              <div class="item-header">
+                <h3 class="item-title">Tacos de Pescado</h3>
+                <span class="item-price">$14.50</span>
+              </div>
+              <p class="item-description">Three fish tacos with cabbage slaw, chipotle mayo, and pico de gallo on corn tortillas.</p>
+              <div class="item-tags">
+                <span class="tag gluten-free">Gluten-Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="menu-category">
+        <h3 class="category-title">Enchiladas</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <img src="https://images.pexels.com/photos/5737252/pexels-photo-5737252.jpeg" alt="Enchiladas Verdes" class="item-image">
+            <div class="item-content">
+              <div class="item-header">
+                <h3 class="item-title">Enchiladas Verdes</h3>
+                <span class="item-price">$15.95</span>
+              </div>
+              <p class="item-description">Three corn tortillas filled with chicken, topped with green tomatillo sauce, cheese, and sour cream.</p>
+              <div class="item-tags">
+                <span class="tag gluten-free">Gluten-Free</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="menu-item">
+            <img src="https://images.pexels.com/photos/7613568/pexels-photo-7613568.jpeg" alt="Enchiladas Mole" class="item-image">
+            <div class="item-content">
+              <div class="item-header">
+                <h3 class="item-title">Enchiladas de Mole</h3>
+                <span class="item-price">$16.95</span>
+              </div>
+              <p class="item-description">Three corn tortillas filled with shredded chicken, topped with rich mole sauce and sesame seeds.</p>
+              <div class="item-tags">
+                <span class="tag gluten-free">Gluten-Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="menu-category">
+        <h3 class="category-title">Specialties</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <img src="https://images.pexels.com/photos/2092507/pexels-photo-2092507.jpeg" alt="Chiles Rellenos" class="item-image">
+            <div class="item-content">
+              <div class="item-header">
+                <h3 class="item-title">Chiles Rellenos</h3>
+                <span class="item-price">$17.95</span>
+              </div>
+              <p class="item-description">Two poblano peppers stuffed with cheese, battered and fried, topped with tomato sauce.</p>
+              <div class="item-tags">
+                <span class="tag vegetarian">Vegetarian</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="menu-item">
+            <img src="https://images.pexels.com/photos/5737252/pexels-photo-5737252.jpeg" alt="Carnitas" class="item-image">
+            <div class="item-content">
+              <div class="item-header">
+                <h3 class="item-title">Carnitas</h3>
+                <span class="item-price">$18.95</span>
+              </div>
+              <p class="item-description">Slow-cooked pork served with rice, beans, guacamole, and warm tortillas.</p>
+              <div class="item-tags">
+                <span class="tag gluten-free">Gluten-Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="desserts" class="menu-section">
+      <h2 class="section-title desserts">Desserts</h2>
+      <div class="menu-items">
+        <div class="menu-item">
+          <img src="https://images.pexels.com/photos/8340212/pexels-photo-8340212.jpeg" alt="Flan" class="item-image">
+          <div class="item-content">
+            <div class="item-header">
+              <h3 class="item-title">Flan Tradicional</h3>
+              <span class="item-price">$6.95</span>
+            </div>
+            <p class="item-description">Creamy caramel custard with a hint of vanilla.</p>
+            <div class="item-tags">
+              <span class="tag vegetarian">Vegetarian</span>
+              <span class="tag gluten-free">Gluten-Free</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="menu-item">
+          <img src="https://images.pexels.com/photos/8340212/pexels-photo-8340212.jpeg" alt="Churros" class="item-image">
+          <div class="item-content">
+            <div class="item-header">
+              <h3 class="item-title">Churros con Chocolate</h3>
+              <span class="item-price">$7.50</span>
+            </div>
+            <p class="item-description">Crispy fried dough coated in cinnamon sugar, served with warm chocolate dipping sauce.</p>
+            <div class="item-tags">
+              <span class="tag vegetarian">Vegetarian</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="drinks" class="menu-section">
+      <h2 class="section-title drinks">Drinks</h2>
+      <div class="menu-category">
+        <h3 class="category-title">Non-Alcoholic</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <img src="https://images.pexels.com/photos/4958641/pexels-photo-4958641.jpeg" alt="Horchata" class="item-image">
+            <div class="item-content">
+              <div class="item-header">
+                <h3 class="item-title">Horchata</h3>
+                <span class="item-price">$3.95</span>
+              </div>
+              <p class="item-description">Sweet rice milk with cinnamon.</p>
+              <div class="item-tags">
+                <span class="tag vegetarian">Vegetarian</span>
+                <span class="tag gluten-free">Gluten-Free</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="menu-item">
+            <img src="https://images.pexels.com/photos/2109099/pexels-photo-2109099.jpeg" alt="Agua Fresca" class="item-image">
+            <div class="item-content">
+              <div class="item-header">
+                <h3 class="item-title">Agua Fresca</h3>
+                <span class="item-price">$3.50</span>
+              </div>
+              <p class="item-description">Fresh fruit water in various flavors: jamaica (hibiscus), tamarindo, or cucumber-lime.</p>
+              <div class="item-tags">
+                <span class="tag vegetarian">Vegetarian</span>
+                <span class="tag gluten-free">Gluten-Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="menu-category">
+        <h3 class="category-title">Alcoholic</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <img src="https://images.pexels.com/photos/2531188/pexels-photo-2531188.jpeg" alt="Margarita" class="item-image">
+            <div class="item-content">
+              <div class="item-header">
+                <h3 class="item-title">Margarita Clásica</h3>
+                <span class="item-price">$9.95</span>
+              </div>
+              <p class="item-description">Tequila, lime juice, and triple sec with a salted rim.</p>
+              <div class="item-tags">
+                <span class="tag gluten-free">Gluten-Free</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="menu-item">
+            <img src="https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg" alt="Michelada" class="item-image">
+            <div class="item-content">
+              <div class="item-header">
+                <h3 class="item-title">Michelada</h3>
+                <span class="item-price">$7.50</span>
+              </div>
+              <p class="item-description">Mexican beer mixed with lime juice, spices, and tomato juice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   
   <footer>
     <div class="container">
       <div class="footer-content">
-        <div class="footer-section">
-          <h3>Location</h3>
-          <p>123 Farmstead Lane</p>
-          <p>New York, NY 10001</p>
-          <p>Phone: (212) 555-9876</p>
+        <div class="restaurant-info">
+          <h3>Fiesta Mexicana</h3>
+          <p>123 Spice Street, New York, NY 10001</p>
+          <p>Phone: (212) 555-5678</p>
+          <p>Open: Mon-Thu 11:00-22:00, Fri-Sun 11:00-23:00</p>
         </div>
-        
-        <div class="footer-section">
-          <h3>Hours</h3>
-          <p>Tuesday - Thursday: 5:00 PM - 10:00 PM</p>
-          <p>Friday - Saturday: 5:00 PM - 11:00 PM</p>
-          <p>Sunday Brunch: 10:00 AM - 2:00 PM</p>
-          <p>Closed Mondays</p>
-        </div>
-        
-        <div class="footer-section">
-          <h3>Connect With Us</h3>
-          <p>Follow us for updates on seasonal menus, farm events, and more.</p>
-          <div class="social-links">
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-facebook"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-          </div>
-        </div>
-        
-        <div class="copyright">
-          <p>&copy; 2025 Rustic Farmhouse. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
         </div>
       </div>
     </div>
   </footer>
+  
+  <script>
+    // Smooth scrolling for menu navigation
+    document.querySelectorAll('.menu-nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        
+        window.scrollTo({
+          top: targetSection.offsetTop - 80,
+          behavior: 'smooth'
+        });
+        
+        // Update active state
+        document.querySelectorAll('.menu-nav a').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+    
+    // Update active menu item on scroll
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('.menu-section');
+      const navItems = document.querySelectorAll('.menu-nav a');
+      
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.clientHeight;
+        
+        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = '#' + section.getAttribute('id');
+        }
+      });
+      
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === current) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
 </body>
 </html>
